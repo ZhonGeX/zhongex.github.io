@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZhonGeX · 系统策划 / 战斗策划</title>
+<meta name="description" content="ZhonGeX 的作品集：独立开发 UE5 动作 roguelite《开开心心魔王城》，8 条技能线 26 个技能，专注系统与战斗设计。">
+<meta property="og:title" content="ZhonGeX · 系统策划 / 战斗策划">
+<meta property="og:description" content="独立开发 UE5 动作 roguelite《开开心心魔王城》：8 条技能线 26 个技能，12 波 + Boss，完整数值与埋点。">
+<meta property="og:image" content="assets/main.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  :root{
+    --bg:#0d1117;
+    --bg-soft:#121924;
+    --card:#161e2b;
+    --line:#243040;
+    --text:#e6edf3;
+    --dim:#8b98a9;
+    --accent:#5eb8ff;
+    --accent2:#ffb454;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:74px;}
+  section[id]{scroll-margin-top:74px;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{opacity:.85;}
+
+  /* ---------- 导航 ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,17,23,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1080px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 22px;
+  }
+  .brand{font-weight:700;letter-spacing:.5px;font-size:16px;}
+  .brand span{color:var(--accent);}
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;}
+  .nav ul a{color:var(--dim);}
+  .nav ul a{transition:color .15s;}
+  .nav ul a:hover{color:var(--text);}
+  .nav ul a:active{color:var(--accent);}
+  @media (max-width:720px){ .nav ul{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:1080px;margin:0 auto;padding:92px 22px 64px;
+    display:grid;grid-template-columns:1.35fr .9fr;gap:48px;align-items:center;
+  }
+  @media (max-width:860px){ .hero{grid-template-columns:1fr;padding-top:56px;gap:28px;} }
+  .tag{
+    display:inline-block;font-size:12px;letter-spacing:1px;color:var(--accent);
+    border:1px solid rgba(94,184,255,.35);border-radius:999px;padding:3px 12px;margin-bottom:18px;
+  }
+  h1{font-size:48px;line-height:1.15;margin:0 0 10px;letter-spacing:-1px;}
+  h1 small{display:block;font-size:17px;font-weight:400;color:var(--dim);letter-spacing:0;margin-top:12px;}
+  .lead{color:var(--dim);font-size:15px;max-width:520px;}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;}
+  .btn{
+    display:inline-block;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:600;
+    border:1px solid var(--line);color:var(--text);background:var(--card);
+    transition:.2s;
+  }
+  .btn.primary{background:var(--accent);color:#06121f;border-color:var(--accent);}
+  .btn:hover{transform:translateY(-1px);opacity:1;}
+
+  /* Hero 右侧数据卡 */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;
+  }
+  .stat b{display:block;font-size:26px;color:var(--accent);line-height:1.2;}
+  .stat span{font-size:12px;color:var(--dim);}
+
+  /* ---------- 区块 ---------- */
+  section{max-width:1080px;margin:0 auto;padding:56px 22px;}
+  .sec-head{margin-bottom:26px;}
+  .sec-head h2{font-size:26px;margin:0 0 6px;}
+  .sec-head p{margin:0;color:var(--dim);font-size:14px;}
+
+  /* ---------- 作品 ---------- */
+  .project{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    margin-bottom:22px;
+  }
+  .shot{display:block;position:relative;overflow:hidden;cursor:zoom-in;}
+  .shot::after{
+    content:"点击查看大图";position:absolute;right:12px;bottom:12px;
+    font-size:12px;color:#dfe8f3;background:rgba(6,12,20,.72);
+    border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;
+    opacity:0;transition:opacity .2s;
+  }
+  .shot:hover::after{opacity:1;}
+  .shot img{transition:transform .35s ease;display:block;width:100%;height:100%;object-fit:cover;}
+  .shot:hover img{transform:scale(1.015);}
+  .project-media{
+    height:190px;
+    background:
+      radial-gradient(120% 120% at 20% 20%, rgba(94,184,255,.28), transparent 55%),
+      radial-gradient(90% 90% at 85% 70%, rgba(255,180,84,.18), transparent 60%),
+      linear-gradient(135deg,#101826,#0b1220);
+    display:flex;align-items:center;justify-content:center;
+    color:#4a5a70;font-size:13px;letter-spacing:1px;
+    border-bottom:1px solid var(--line);
+  }
+  .project-body{padding:22px 24px 26px;}
+  .project-body h3{margin:0 0 6px;font-size:20px;}
+  .meta{font-size:12px;color:var(--accent2);margin-bottom:12px;letter-spacing:.5px;}
+  .project-body p{margin:0 0 14px;color:var(--dim);font-size:14px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:12px;color:var(--dim);border:1px solid var(--line);
+    border-radius:999px;padding:3px 11px;background:rgba(255,255,255,.02);
+  }
+
+  /* ---------- 三栏设计块 ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media (max-width:860px){ .grid3{grid-template-columns:1fr;} }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 20px 22px;
+  }
+  .card h3{margin:0 0 10px;font-size:16px;}
+  .card ul{margin:0;padding-left:18px;color:var(--dim);font-size:13.5px;}
+  .card li{margin-bottom:7px;}
+
+  /* ---------- 数据表 ---------- */
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;}
+  th{color:var(--dim);font-weight:600;font-size:13px;}
+  td b{color:var(--accent);}
+  .note{font-size:12.5px;color:var(--dim);margin-top:10px;}
+
+  /* ---------- 简介 ---------- */
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;}
+  @media (max-width:860px){ .about{grid-template-columns:1fr;} }
+  .about p{color:var(--dim);font-size:14.5px;margin:0 0 12px;}
+  .skillgroup{margin-bottom:14px;}
+  .skillgroup h4{margin:0 0 6px;font-size:13px;color:var(--accent2);letter-spacing:.5px;}
+  .skillgroup div{font-size:13.5px;color:var(--dim);}
+
+  /* ---------- 联系 ---------- */
+  .contact{
+    text-align:center;background:var(--bg-soft);border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .contact h2{font-size:24px;margin:0 0 8px;}
+  .contact p{color:var(--dim);margin:0 0 22px;font-size:14px;}
+  footer{
+    max-width:1080px;margin:0 auto;padding:26px 22px 40px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    color:#5b6779;font-size:12.5px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">Zhon<span>GeX</span></div>
+    <ul>
+      <li><a href="#work">作品</a></li>
+      <li><a href="#systems">系统设计</a></li>
+      <li><a href="#numbers">数值</a></li>
+      <li><a href="#about">关于我</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div>
+    <span class="tag">系统策划 · 战斗策划 · 2027 届</span>
+    <h1>
+      ZhonGeX
+      <small>把「取舍」做成系统，把「数值」做成证据。</small>
+    </h1>
+    <p class="lead">
+      独立设计与实现 UE5 动作 roguelite《开开心心魔王城》：
+      8 条技能线、26 个技能、12 波 + 终局 Boss，配完整数值体系与每波数据埋点。
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="resume.pdf" download="ZhonGeX-简历.pdf">下载 PDF 简历</a>
+      <a class="btn" href="#work">查看作品</a>
+      <a class="btn" href="#contact">联系我</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>8</b><span>条技能线</span></div>
+    <div class="stat"><b>26</b><span>个技能</span></div>
+    <div class="stat"><b>12+Boss</b><span>波次结构</span></div>
+    <div class="stat"><b>1,478</b><span>行设计日志</span></div>
+  </div>
+</div>
+
+<!-- ================= 作品 ================= -->
+<section id="work">
+  <div class="sec-head">
+    <h2>作品</h2>
+    <p>一个完整走通「设计 → 实现 → 埋点 → 调优」的项目。</p>
+  </div>
+
+  <article class="project">
+    <!-- 替换为你的截图：把下面这行换成 <img src="assets/main.jpg" alt="游戏截图" style="width:100%;height:100%;object-fit:cover;"> -->
+    <a class="shot" href="assets/main.jpg" target="_blank" rel="noopener" style="height:190px;">
+      <img src="assets/main.jpg" alt="《开开心心魔王城》游戏截图">
+    </a>
+    <div class="project-body">
+      <h3>《开开心心魔王城》</h3>
+      <div class="meta">UE5 · C++ · 动作 Roguelite · 独立设计与实现 · 2026.11 – 至今</div>
+      <p>
+        俯视角动作 roguelite：玩家扮演魔王，用「方向指令搓招」守住 12 波勇者进攻，最终迎战神明。
+        核心是三条设计主线：<b>用时间做压力</b>（每波 60 秒）、<b>用取舍做构筑</b>（8 条线但只能带 5 个）、
+        <b>用刹车防失控</b>（每个强势机制都配约束）。
+      </p>
+      <div class="chips">
+        <span class="chip">方向指令搓招</span>
+        <span class="chip">三档品级（解锁非替换）</span>
+        <span class="chip">携带上限 5</span>
+        <span class="chip">恶堕与调教</span>
+        <span class="chip">Boss 60 秒 DPS check</span>
+        <span class="chip">每波埋点</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="project">
+    <a class="shot" href="assets/systems.jpg" target="_blank" rel="noopener" style="height:190px;">
+      <img src="assets/systems.jpg" alt="整备期界面：商店 / 自身状态 / 署名">
+    </a>
+    <div class="project-body">
+      <h3>系统与界面</h3>
+      <div class="meta">整备期 · 商店 / 状态面板 / 版本署名</div>
+      <p>
+        每波结束进入整备期：商店买技能与道具、三选一升级、装卸技能背包。
+        左侧常驻数值面板（攻击倍率 / 暴击 / 防御 / 法抗 / 物穿 / 移速），让玩家随时看到「我变强了多少」。
+      </p>
+      <div class="chips">
+        <span class="chip">整备期</span>
+        <span class="chip">数值面板</span>
+        <span class="chip">商店刷新</span>
+        <span class="chip">署名与水印</span>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<!-- ================= 系统设计 ================= -->
+<section id="systems">
+  <div class="sec-head">
+    <h2>系统设计</h2>
+    <p>每个机制都在解决一个具体问题，而且互相咬合。</p>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <h3>技能系统：把取舍做出来</h3>
+      <ul>
+        <li>「元素 + 档位」指令语法：前两位定元素，长度即品级（3/4/5 位），禁止前缀冲突</li>
+        <li>三档是<b>解锁</b>不是替换 —— 短 CD 与长 CD 可以同时带</li>
+        <li>8 条线各一条成长轴，避免「都是伤害」的同质化</li>
+        <li>携带上限 5 &lt; 8 条线，逼玩家放弃一部分</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>数值体系：有推演，有记录</h3>
+      <ul>
+        <li>DPS 推演表：单目标 / 10 目标对比，全部可追溯到源码</li>
+        <li>波次曲线：血量 +20%/波、伤害 +14%/波</li>
+        <li>10 条平衡改动记录，每条都写清「为什么改」</li>
+        <li>例：引雷单发 ×60 → ×35，DPS 50 → 29</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>反 snowball：给强的装刹车</h3>
+      <ul>
+        <li>恶堕单位「人越多越弱」，7 位触顶 −56%</li>
+        <li>召唤物受到伤害 +50%</li>
+        <li>Boss 战限时 60 秒，超时判负</li>
+        <li>治疗只清 1 层毒；天罚随机落雷会误伤自己人</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 数值 ================= -->
+<section id="numbers">
+  <div class="sec-head">
+    <h2>数值对比</h2>
+    <p>攻击力 1.0、无暴击、全程压 CD 的理论值。</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>场景</th><th>火线</th><th>雷线</th><th>结论</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>单目标 DPS</td><td><b>117.5</b></td><td><b>73.1</b></td><td>火线点爆发更强</td></tr>
+      <tr><td>10 目标 DPS</td><td><b>412</b></td><td><b>495</b></td><td>雷线随敌人数量反超</td></tr>
+      <tr><td>60 秒总伤（10 目标）</td><td><b>24,750</b></td><td><b>29,671</b></td><td>雷线代价：随机落雷误伤自己人</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note">
+    数据来源：项目内《数值表.xlsx》（8 个工作表：技能总表 / 技能线进阶 / DPS 推演 / 玩家成长 / 敌人表 / 波次曲线 / 平衡记录）。
+  </p>
+</section>
+
+<!-- ================= 关于 ================= -->
+<section id="about">
+  <div class="sec-head">
+    <h2>关于我</h2>
+    <p>系统策划方向，2027 届，可实习并长期发展。</p>
+  </div>
+
+  <div class="about">
+    <div>
+      <p>
+        我是 ZhonGeX，南京理工大学紫金学院自动化专业 2027 届学生。
+        做游戏设计的方式是：<b>先把问题定义清楚，再用最便宜的原型验证，最后用数据决定改不改</b>。
+      </p>
+      <p>
+        《开开心心魔王城》从第一行设计笔记到可打包运行，共 198 次提交。
+        它不是「想法」，而是一个能跑、能测、能被追问的产品：
+        每个技能有数值依据，每次改动有埋点支撑，每个强势机制都有对应的约束。
+      </p>
+      <p>
+        开发过程用 AI 辅助编码，但系统设计、数值与验收由我负责 ——
+        这让我在「设计」和「实现成本」之间，判断得比纯设计岗更实际一些。
+      </p>
+      <p>
+        <a href="resume.pdf" download="ZhonGeX-简历.pdf">→ 下载 PDF 简历</a>
+      </p>
+    </div>
+
+    <div>
+      <div class="skillgroup">
+        <h4>系统与战斗</h4>
+        <div>技能与品级体系 · 战斗循环 · 数值曲线 · 平衡迭代 · 反 snowball 约束</div>
+      </div>
+      <div class="skillgroup">
+        <h4>工具</h4>
+        <div>Unreal Engine 5（C++ / 蓝图）· Excel 数值建模 · Python · Git</div>
+      </div>
+      <div class="skillgroup">
+        <h4>AI 工具</h4>
+        <div>AI 辅助开发（设计与验收由我负责）· Prompt 工程</div>
+      </div>
+      <div class="skillgroup">
+        <h4>教育</h4>
+        <div>南京理工大学紫金学院 · 自动化 · 2023–2027</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 联系 ================= -->
+<section id="contact" class="contact">
+  <h2>期待与你合作</h2>
+  <p>如果你在找系统 / 战斗策划，欢迎聊聊 —— 我可以随时提供 demo、数值表与完整设计文档。<br>
+     邮箱：3581139806@qq.com　·　城市：南京（可接受上海）</p>
+  <div class="cta" style="justify-content:center;">
+    <a class="btn primary" href="mailto:3581139806@qq.com">发邮件</a>
+    <button class="btn" id="copyMail" type="button">复制邮箱</button>
+    <a class="btn" href="https://github.com/ZhonGeX" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="resume.pdf" download="ZhonGeX-简历.pdf">PDF 简历</a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 ZhonGeX. All rights reserved.</div>
+  <div>系统策划 · 战斗策划 · Made with Unreal Engine 5</div>
+</footer>
+
+<script>
+  // 锚点跳转兜底（某些内嵌预览会拦默认行为）
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      var el = id ? document.getElementById(id) : null;
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // 复制邮箱
+  var btn = document.getElementById('copyMail');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var mail = '3581139806@qq.com';
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(mail).then(done, done);
+      } else {
+        var t = document.createElement('textarea');
+        t.value = mail; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(t); done();
+      }
+    });
+  }
+</script>
+</body>
+</html>
