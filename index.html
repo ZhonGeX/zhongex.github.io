@@ -1,14 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZhonGeX · 系统策划 / 战斗策划</title>
-<meta name="description" content="ZhonGeX 的作品集：独立开发 UE5 动作 roguelite《开开心心魔王城》，8 条技能线 26 个技能，专注系统与战斗设计。">
-<meta property="og:title" content="ZhonGeX · 系统策划 / 战斗策划">
-<meta property="og:description" content="独立开发 UE5 动作 roguelite《开开心心魔王城》：8 条技能线 26 个技能，12 波 + Boss，完整数值与埋点。">
-<meta property="og:image" content="assets/main.jpg">
-<meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<title>王仲赫 · 系统策划 / 战斗策划</title>
+<meta name="description" content="王仲赫 的作品集：独立开发 UE5 动作 roguelite《开开心心魔王城》，8 条技能线 26 个技能，专注系统与战斗设计。">
 <style>
   :root{
     --bg:#0d1117;
@@ -22,8 +18,7 @@
     --radius:14px;
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;scroll-padding-top:74px;}
-  section[id]{scroll-margin-top:74px;}
+  html{scroll-behavior:smooth;}
   body{
     margin:0;
     background:var(--bg);
@@ -51,9 +46,7 @@
   .brand span{color:var(--accent);}
   .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;}
   .nav ul a{color:var(--dim);}
-  .nav ul a{transition:color .15s;}
   .nav ul a:hover{color:var(--text);}
-  .nav ul a:active{color:var(--accent);}
   @media (max-width:720px){ .nav ul{display:none;} }
 
   /* ---------- Hero ---------- */
@@ -98,16 +91,6 @@
     background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
     margin-bottom:22px;
   }
-  .shot{display:block;position:relative;overflow:hidden;cursor:zoom-in;}
-  .shot::after{
-    content:"点击查看大图";position:absolute;right:12px;bottom:12px;
-    font-size:12px;color:#dfe8f3;background:rgba(6,12,20,.72);
-    border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;
-    opacity:0;transition:opacity .2s;
-  }
-  .shot:hover::after{opacity:1;}
-  .shot img{transition:transform .35s ease;display:block;width:100%;height:100%;object-fit:cover;}
-  .shot:hover img{transform:scale(1.015);}
   .project-media{
     height:190px;
     background:
@@ -161,37 +144,46 @@
   }
   .contact h2{font-size:24px;margin:0 0 8px;}
   .contact p{color:var(--dim);margin:0 0 22px;font-size:14px;}
-  /* ---------- 可视化编辑模式 ---------- */
-  [contenteditable="true"]{outline:1px dashed rgba(94,184,255,.55);outline-offset:3px;border-radius:4px;}
-  [contenteditable="true"]:focus{outline:2px solid var(--accent);background:rgba(94,184,255,.08);}
-  #editorBar{
-    position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;
-    display:flex;align-items:center;gap:10px;
-    background:#0f1724;border:1px solid #2b3a4f;border-radius:14px;
-    padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);
-    font-size:13px;color:#c9d6e5;
-  }
-  #editorBar b{color:#ffb454;font-weight:600;}
-  #editorBar button{
-    border:1px solid #33506e;background:#16243a;color:#e6edf3;
-    padding:8px 14px;border-radius:9px;font-size:13px;cursor:pointer;
-  }
-  #editorBar button.primary{background:var(--accent);border-color:var(--accent);color:#06121f;font-weight:700;}
-
   footer{
     max-width:1080px;margin:0 auto;padding:26px 22px 40px;
     display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     color:#5b6779;font-size:12.5px;
   }
+
+  html{scroll-padding-top:74px;}
+  section[id]{scroll-margin-top:74px;}
+  .shot{display:block;position:relative;overflow:hidden;cursor:zoom-in;}
+  .shot::after{content:"点击查看大图";position:absolute;right:12px;bottom:12px;font-size:12px;color:#dfe8f3;background:rgba(6,12,20,.72);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;opacity:0;transition:opacity .2s;}
+  .shot:hover::after{opacity:1;}
+  .shot img{transition:transform .35s ease;display:block;width:100%;height:100%;object-fit:cover;}
+  .shot:hover img{transform:scale(1.015);}
+  [contenteditable="true"]{outline:1px dashed rgba(94,184,255,.55);outline-offset:3px;border-radius:4px;}
+  [contenteditable="true"]:focus{outline:2px solid var(--accent);background:rgba(94,184,255,.08);}
+  #editorBar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;background:#0f1724;border:1px solid #2b3a4f;border-radius:14px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:13px;color:#c9d6e5;}
+  #editorBar b{color:#ffb454;font-weight:600;}
+  #editorBar button{border:1px solid #33506e;background:#16243a;color:#e6edf3;padding:8px 14px;border-radius:9px;font-size:13px;cursor:pointer;}
+  #editorBar button.primary{background:var(--accent);border-color:var(--accent);color:#06121f;font-weight:700;}
+  .video-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+  .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .docs{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:760px){ .docs{grid-template-columns:1fr;} }
+  .doc-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:.2s;}
+  .doc-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .doc-card .kicker{font-size:12px;color:var(--accent2);letter-spacing:.5px;}
+  .doc-card h3{margin:6px 0 8px;font-size:17px;color:var(--text);}
+  .doc-card p{margin:0;font-size:13.5px;color:var(--dim);}
+  .doc-card .go{margin-top:12px;font-size:13px;color:var(--accent);}
 </style>
 </head>
 <body>
 
 <header>
   <nav class="nav">
-    <div class="brand">Zhon<span>GeX</span></div>
+    <div class="brand">王仲赫</div>
     <ul>
       <li><a href="#work">作品</a></li>
+      <li><a href="#video">演示视频</a></li>
+      <li><a href="#docs">文档</a></li>
       <li><a href="#systems">系统设计</a></li>
       <li><a href="#numbers">数值</a></li>
       <li><a href="#about">关于我</a></li>
@@ -205,15 +197,15 @@
   <div>
     <span class="tag">系统策划 · 战斗策划 · 2027 届</span>
     <h1>
-      ZhonGeX
-      <small><br></small>
+      王仲赫
+      <small>把「取舍」做成系统，把「数值」做成证据。</small>
     </h1>
     <p class="lead">
       独立设计与实现 UE5 动作 roguelite《开开心心魔王城》：
       8 条技能线、26 个技能、12 波 + 终局 Boss，配完整数值体系与每波数据埋点。
     </p>
     <div class="cta">
-      <a class="btn primary" href="resume.pdf" download="ZhonGeX-简历.pdf">下载 PDF 简历</a>
+      <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">下载 PDF 简历</a>
       <a class="btn" href="#work">查看作品</a>
       <a class="btn" href="#contact">联系我</a>
     </div>
@@ -222,7 +214,7 @@
   <div class="stats">
     <div class="stat"><b>8</b><span>条技能线</span></div>
     <div class="stat"><b>26</b><span>个技能</span></div>
-    <div class="stat"><b>12回合+Boss回合</b><span>波次结构</span></div>
+    <div class="stat"><b>12+Boss</b><span>波次结构</span></div>
     <div class="stat"><b>1,478</b><span>行设计日志</span></div>
   </div>
 </div>
@@ -236,47 +228,63 @@
 
   <article class="project">
     <!-- 替换为你的截图：把下面这行换成 <img src="assets/main.jpg" alt="游戏截图" style="width:100%;height:100%;object-fit:cover;"> -->
-    <a class="shot" href="assets/main.jpg" target="_blank" rel="noopener" style="height:190px;">
-      <img src="assets/main.jpg" alt="《开开心心魔王城》游戏截图">
-    </a>
+    <img src="assets/main.jpg" alt="《开开心心魔王城》游戏截图" style="width:100%;height:100%;object-fit:cover;display:block;">
     <div class="project-body">
       <h3>《开开心心魔王城》</h3>
-      <div class="meta">UE5 · C++ · 动作 Roguelite · 独立设计与实现</div>
-      <p>第三人称动作 roguelite：玩家扮演魔王，按住CTRL用「方向指令搓招」守住 12 波勇者进攻，最终迎战神明。同时游戏里有特殊玩法，魔王可以收割神明眷属的灵魂，将其洗脑为自己所用</p>
+      <div class="meta">UE5 · C++ · 动作 Roguelite · 独立设计与实现 · 2026.11 – 至今</div>
+      <p>
+        俯视角动作 roguelite：玩家扮演魔王，用「方向指令搓招」守住 12 波勇者进攻，最终迎战神明。
+        核心是三条设计主线：<b>用时间做压力</b>（每波 60 秒）、<b>用取舍做构筑</b>（8 条线但只能带 5 个）、
+        <b>用刹车防失控</b>（每个强势机制都配约束）。
+      </p>
       <div class="chips">
-        <span class="chip"><br></span>
-        <span class="chip"><br></span>
-        <span class="chip"><br></span>
-        <span class="chip"><br></span>
-        <span class="chip"><br></span>
-        <span class="chip"><br></span>
+        <span class="chip">方向指令搓招</span>
+        <span class="chip">三档品级（解锁非替换）</span>
+        <span class="chip">携带上限 5</span>
+        <span class="chip">恶堕与调教</span>
+        <span class="chip">Boss 60 秒 DPS check</span>
+        <span class="chip">每波埋点</span>
       </div>
     </div>
   </article>
 
   <article class="project">
-    <a class="shot" href="assets/systems.jpg" target="_blank" rel="noopener" style="height:190px;">
-      <img src="assets/systems.jpg" alt="整备期界面：商店 / 自身状态 / 署名">
-    </a>
+    <div class="project-media">可放第二张图（如数值表截图 / Boss 战截图）</div>
     <div class="project-body">
-      <h3>系统与界面</h3>
-      <div class="meta">整备期 · 商店 / 状态面板 / 版本署名</div>
+      <h3>QQ 群 AI 机器人（Agent 管线）</h3>
+      <div class="meta">个人项目 · LLM 接入 · 独立开发</div>
       <p>
-        每波结束进入整备期：商店买技能与道具、三选一升级、装卸技能背包。
-        左侧常驻数值面板（攻击倍率 / 暴击 / 防御 / 法抗 / 物穿 / 移速），让玩家随时看到「我变强了多少」。
+        打通「消息接入 → 上下文拼装 → 模型调用 → 回复分发」全链路；
+        处理多群隔离会话、上下文截断与摘要、并发与重复消息、超时重试与异常恢复。
       </p>
       <div class="chips">
-        <span class="chip">整备期</span>
-        <span class="chip">数值面板</span>
-        <span class="chip">商店刷新</span>
-        <span class="chip">署名与水印</span>
+        <span class="chip">Agent 管线</span>
+        <span class="chip">多群隔离</span>
+        <span class="chip">上下文管理</span>
+        <span class="chip">异常恢复</span>
       </div>
     </div>
   </article>
-
 </section>
 
 <!-- ================= 系统设计 ================= -->
+<section id="video">
+  <div class="sec-head">
+    <h2>演示视频</h2>
+    <p>4 分钟，从搓招、构筑取舍讲到数值与 Boss 战。</p>
+  </div>
+
+  <div class="video-wrap">
+    <iframe src="https://player.bilibili.com/player.html?bvid=BV1aMkWzVEDf&page=1&high_quality=1&danmaku=0&autoplay=0"
+            scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+  </div>
+
+  <p class="note" style="margin-top:12px;">
+    视频加载不出来？直接打开 B 站：
+    <a href="https://www.bilibili.com/video/BV1aMkWzVEDf" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1aMkWzVEDf</a>
+  </p>
+</section>
+
 <section id="systems">
   <div class="sec-head">
     <h2>系统设计</h2>
@@ -287,9 +295,9 @@
     <div class="card">
       <h3>技能系统：把取舍做出来</h3>
       <ul>
-        <li>「元素 + 档位」指令语法：前两位定元素，长度即品级（3/4/5 位），通过特殊办法来让搓码不会冲突</li>
-        <li><br></li>
-        <li>8 条线各一条成长轴，并且都做了对应的特点，避免同质化</li>
+        <li>「元素 + 档位」指令语法：前两位定元素，长度即品级（3/4/5 位），禁止前缀冲突</li>
+        <li>三档是<b>解锁</b>不是替换 —— 短 CD 与长 CD 可以同时带</li>
+        <li>8 条线各一条成长轴，避免「都是伤害」的同质化</li>
         <li>携带上限 5 &lt; 8 条线，逼玩家放弃一部分</li>
       </ul>
     </div>
@@ -310,7 +318,7 @@
         <li>恶堕单位「人越多越弱」，7 位触顶 −56%</li>
         <li>召唤物受到伤害 +50%</li>
         <li>Boss 战限时 60 秒，超时判负</li>
-        <li>陨石术和天罚随机落雷会误伤自己人</li>
+        <li>治疗只清 1 层毒；天罚随机落雷会误伤自己人</li>
       </ul>
     </div>
   </div>
@@ -330,7 +338,7 @@
     <tbody>
       <tr><td>单目标 DPS</td><td><b>117.5</b></td><td><b>73.1</b></td><td>火线点爆发更强</td></tr>
       <tr><td>10 目标 DPS</td><td><b>412</b></td><td><b>495</b></td><td>雷线随敌人数量反超</td></tr>
-      <tr><td>60 秒总伤（10 目标）</td><td><b>24,750</b></td><td><b>29,671</b></td><td><br></td></tr>
+      <tr><td>60 秒总伤（10 目标）</td><td><b>24,750</b></td><td><b>29,671</b></td><td>雷线代价：随机落雷误伤自己人</td></tr>
     </tbody>
   </table>
 
@@ -348,11 +356,21 @@
 
   <div class="about">
     <div>
-      <p>电话：15262519689</p>
-      <p>邮箱：3581139806@qq.com</p>
-      <p>一个热爱游戏的普通人</p>
       <p>
-        <a href="resume.pdf" download="ZhonGeX-简历.pdf">→ 下载 PDF 简历</a>
+        我是 王仲赫，南京理工大学紫金学院自动化专业 2027 届学生。
+        做游戏设计的方式是：<b>先把问题定义清楚，再用最便宜的原型验证，最后用数据决定改不改</b>。
+      </p>
+      <p>
+        《开开心心魔王城》从第一行设计笔记到可打包运行，共 198 次提交。
+        它不是「想法」，而是一个能跑、能测、能被追问的产品：
+        每个技能有数值依据，每次改动有埋点支撑，每个强势机制都有对应的约束。
+      </p>
+      <p>
+        我也做过 AI 落地：独立搭过 QQ 群 AI 机器人的 Agent 管线。
+        这让我在「设计」和「实现成本」之间，判断得比纯设计岗更实际一些。
+      </p>
+      <p>
+        <a href="resume.pdf" target="_blank" rel="noopener">→ 下载 PDF 简历</a>
       </p>
     </div>
 
@@ -366,8 +384,8 @@
         <div>Unreal Engine 5（C++ / 蓝图）· Excel 数值建模 · Python · Git</div>
       </div>
       <div class="skillgroup">
-        <h4>AI 工具</h4>
-        <div>AI 辅助开发（设计与验收由我负责）· Prompt 工程</div>
+        <h4>AI 应用</h4>
+        <div>LLM 接入 · Agent 管线 · Prompt 工程 · AI 辅助开发流程</div>
       </div>
       <div class="skillgroup">
         <h4>教育</h4>
@@ -378,20 +396,41 @@
 </section>
 
 <!-- ================= 联系 ================= -->
+<section id="docs">
+  <div class="sec-head">
+    <h2>文档</h2>
+    <p>系统怎么设计、数值怎么来的，都写在里面。</p>
+  </div>
+
+  <div class="docs">
+    <a class="doc-card" href="gdd.pdf" target="_blank" rel="noopener">
+      <div class="kicker">策划案 · 36 页</div>
+      <h3>《开开心心魔王城》游戏策划案</h3>
+      <p>设计支柱、核心循环、伤害公式、26 技能全表、12 波配置、恶堕系统、验收标准。</p>
+      <div class="go">打开 PDF →</div>
+    </a>
+
+    <a class="doc-card" href="resume.pdf" target="_blank" rel="noopener">
+      <div class="kicker">简历 · 1 页</div>
+      <h3>系统 / 战斗策划简历</h3>
+      <p>项目经历、系统与数值能力、专业技能与游戏经历。</p>
+      <div class="go">打开 PDF →</div>
+    </a>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <h2>期待与你合作</h2>
-  <p>如果你在找系统 / 战斗策划，欢迎聊聊 —— 我可以随时提供 demo、数值表与完整设计文档。<br>
-     邮箱：3581139806@qq.com　·　城市：南京（可接受上海）</p>
+  <p>如果你在找系统 / 战斗策划，欢迎聊聊 —— 我可以随时提供 demo、数值表与完整设计文档。</p>
   <div class="cta" style="justify-content:center;">
-    <a class="btn primary" href="mailto:3581139806@qq.com">发邮件</a>
-    <button class="btn" id="copyMail" type="button">复制邮箱</button>
-    <a class="btn" href="https://github.com/ZhonGeX" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" href="resume.pdf" download="ZhonGeX-简历.pdf">PDF 简历</a>
+    <a class="btn primary" href="mailto:你的邮箱@example.com">发邮件</a>
+    <a class="btn" href="https://github.com/王仲赫" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="resume.pdf" target="_blank" rel="noopener">PDF 简历</a>
   </div>
 </section>
 
 <footer>
-  <div>© 2026 ZhonGeX. All rights reserved.</div>
+  <div>© 2026 王仲赫. All rights reserved.</div>
   <div>系统策划 · 战斗策划 · Made with Unreal Engine 5</div>
 </footer>
 
@@ -479,6 +518,5 @@
   });
 })();
 </script>
-
-
-</body></html>
+</body>
+</html>
